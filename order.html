@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформлення замовлення</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <a href="index.html" class="logo">Cenn Master</a>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <nav class="sidebar" id="sidebar">
+        <button class="close-btn" onclick="toggleMenu()">✕</button>
+        <a href="index.html" class="logo-menu">Меню магазину</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Каталог</a></li>
+            <li><a href="info.html">Доставка</a></li>
+            <li><a href="https://t.me/Cenn_master" target="_blank">Наш Канал</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Оформлення замовлення</h1>
+        <p>Заповніть анкету для відправки посилки</p>
+    </header>
+
+    <main class="form-container">
+        <div class="selected-product">Обраний код товару: <span id="product-code-display">#00</span></div>
+        <form id="orderForm">
+            <div class="form-group"><label>Код товару:</label><input type="text" id="item_code" required></div>
+            <div class="form-group"><label>Кількість / Розмір / Колір:</label><input type="text" id="quantity" placeholder="Наприклад: 1шт, XL, чорний" required></div>
+            <div class="form-group"><label>Ваші ПІБ:</label><input type="text" id="buyer_name" placeholder="Іванов Іван Іванович" required></div>
+            <div class="form-group"><label>Номер телефона:</label><input type="tel" id="phone" placeholder="+380" required></div>
+            <div class="form-group"><label>Нік у Telegram:</label><input type="text" id="tg_username" placeholder="@username"></div>
+            <div class="form-group">
+                <label>Спосіб доставки:</label>
+                <div class="delivery-options">
+                    <label class="radio-label"><input type="radio" name="delivery" value="Нова Почта" checked onclick="toggleDeliveryFields()"> Новая Пошта</label>
+                    <label class="radio-label"><input type="radio" name="delivery" value="Укрпочта" onclick="toggleDeliveryFields()"> Укрпочта</label>
+                </div>
+            </div>
+            <div class="form-group"><label id="addressLabel">Місто та номер відділення Нової Пошти:</label><input type="text" id="address" placeholder="Наприклад: Одеса, відділення 12" required></div>
+            <div class="form-group"><label>ПІБ отримувача:</label><input type="text" id="recipient_name" placeholder="ПІБ отримувача" required></div>
+            <button type="submit" class="submit-btn">✅ Підтверти замовлення</button>
+        </form>
+    </main>
+
+    <script>
+        // ВСТАВЬ СЮДА ДАННЫЕ СНОВА!
+        const BOT_TOKEN = "СЮДА_ТОКЕН"; 
+        const ADMIN_ID = "СЮДА_ID";
+
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('show');
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const productCode = urlParams.get('code') || '#01';
+        document.getElementById('item_code').value = productCode;
+        document.getElementById('product-code-display').innerText = productCode;
+
+        function toggleDeliveryFields() {
+            const deliveryType = document.querySelector('input[name="delivery"]:checked').value;
+            const addressLabel = document.getElementById('addressLabel');
+            if (deliveryType === "Новая Почта") {
+                addressLabel.innerText = "Місто та номер відділення Нової Почти:";
+            } else {
+                addressLabel.innerText = "Повна адреса для Укрпочти (Індекс, Місто, Вулиця):";
+            }
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const text = `🌐 НОВЕ ЗАМОВЛЕННЯ З САЙТУ\n\n👤 Покупець: ${document.getElementById('buyer_name').value} (${document.getElementById('tg_username').value || 'Не вказано'})\n📞 Телефон: ${document.getElementById('phone').value}\n📦 Код товару: ${document.getElementById('item_code').value}\n🔢 Кіл-ть: ${document.getElementById('quantity').value}\n🚚 Доставка: ${document.querySelector('input[name="delivery"]:checked').value}\n📍 Адреса: ${document.getElementById('address').value}\n📋 Отримувач: ${document.getElementById('recipient_name').value}`;
+            
+            fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: ADMIN_ID, text: text })
+            }).then(res => {
+                if(res.ok) { alert('🎉 Замовлення успішно оформлено!'); window.location.href = 'index.html'; }
+            });
+        });
+    </script>
+</body>
+</html>

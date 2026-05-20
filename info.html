@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доставка та Оплата</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <a href="index.html" class="logo">Cenn Master</a>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <nav class="sidebar" id="sidebar">
+        <button class="close-btn" onclick="toggleMenu()">✕</button>
+        <a href="index.html" class="logo-menu">Меню магазину</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Каталог</a></li>
+            <li><a href="info.html" class="active">Доставка</a></li>
+            <li><a href="https://t.me/Cenn_master" target="_blank">Наш Канал</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Доставка та Оплата</h1>
+        <p>Як мы відправляємо та приймаємо замовлення</p>
+    </header>
+
+    <main class="form-container" style="text-align: left; line-height: 1.6;">
+        <h3>🚚 Способи доставки:</h3>
+        <p>• <b>Новая Почта</b> — відправка щодня, доставка 1-2 дні.</p>
+        <p>• <b>Укрпочта</b> — відправка 3 рази на тиждень.</p>
+        <hr style="border-color: #34475a; margin: 20px 0;">
+        <h3>💳 Оплата:</h3>
+        <p>• Післяплата (оплата при отриманні).</p>
+        <p>• Повна оплата на картку.</p>
+    </main>
+
+    <footer>
+        <p>© 2026 Cenn Master. Всі права захищені.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

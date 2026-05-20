@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cenn Master — Каталог</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="products.js"></script>
+</head>
+<body>
+
+    <div class="top-bar">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <a href="index.html" class="logo">Cenn Master</a>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <nav class="sidebar" id="sidebar">
+        <button class="close-btn" onclick="toggleMenu()">✕</button>
+        <a href="index.html" class="logo-menu">Меню магазину</a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Каталог</a></li>
+            <li><a href="info.html">Доставка</a></li>
+            <li><a href="https://t.me/Cenn_master" target="_blank">Наш Канал</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Каталог товарів</h1>
+        <p>Обирайте товар та оформлюйте замовлення в кілька кліків</p>
+    </header>
+
+    <main class="catalog" id="catalog-container"></main>
+
+    <footer>
+        <p>© 2026 Cenn Master. Всі права захищені.</p>
+    </footer>
+
+    <script>
+        // Функция открыть/закрыть меню
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('show');
+        }
+
+        // Автоматическая генерация карточек товаров на основе данных из products.js
+        const container = document.getElementById('catalog-container');
+        
+        PRODUCTS_DATA.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            // Кодируем знак хэштега для ссылки, чтобы он корректно передавался в order.html
+            const encodedCode = encodeURIComponent(product.code);
+
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.title}" class="product-img-real" onerror="this.src='https://placehold.co/280x180?text=Немає+фото'">
+                <h3>${product.title}</h3>
+                <p class="price">${product.price} грн</p>
+                <p class="description">${product.description}</p>
+                <a href="order.html?code=${encodedCode}" class="buy-btn">Купити</a>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
